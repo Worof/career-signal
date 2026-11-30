@@ -2,5 +2,5 @@
 .vs/
 bin/
 obj/
-.env.local/
-.env.*.local/
+.env.local
+.env.*.local
