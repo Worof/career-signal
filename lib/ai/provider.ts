@@ -13,10 +13,12 @@ export interface AIRequest {
   timeoutMs?: number;
 }
 
-/** Provider-independent contract. Add OpenAI/Gemini/etc. by implementing this single method. */
+/** Provider-independent contract. */
 export interface AIProvider {
   readonly name: string;
   readonly model: string;
+  /** Whether the provider can accept image input in AIRequest.image. */
+  readonly supportsVision?: boolean;
   completeText(req: AIRequest): Promise<string>;
 }
 

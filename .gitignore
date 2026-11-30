@@ -4,3 +4,20 @@ bin/
 obj/
 .env.local
 .env.*.local
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Local tooling
+.vercel/
+*.tsbuildinfo
+
+.next/
+.vercel/
+*.tsbuildinfo

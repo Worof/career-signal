@@ -5,7 +5,7 @@
   "description": "Career intelligence for LinkedIn: measure whether your visibility reaches the people who can help your career.",
   "license": "MIT",
   "engines": {
-    "node": ">=20.9"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "next dev",

@@ -5,6 +5,7 @@ const RETRYABLE = new Set([408, 409, 429, 500, 502, 503, 529]);
 
 export class AnthropicProvider implements AIProvider {
   readonly name = "anthropic";
+  readonly supportsVision = true;
 
   constructor(
     private readonly apiKey: string,
