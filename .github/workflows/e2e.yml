@@ -25,7 +25,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/e2e/public.spec.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report-public, path: playwright-report/, retention-days: 7 }
 
@@ -51,7 +51,7 @@ jobs:
           # Full journey on desktop only: mobile layout is covered by the public specs, and running both
           # journeys at once on a 2-core runner made the save step time out.
           E2E_SUPABASE=1 npx playwright test tests/e2e/authenticated.spec.ts --project=desktop
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report-journey, path: playwright-report/, retention-days: 7 }
       - if: always()
