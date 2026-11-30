@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    # Major versions of the build tooling are coupled (Next ↔ eslint-config-next, Vite ↔ Vitest ↔ plugin-react,
+    # Tailwind 3 → 4 is a rewrite). Upgrade those deliberately, in one PR, not one package at a time.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # 0.x packages treat MINOR as breaking; review these by hand.
+      - dependency-name: "@supabase/ssr"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "lucide-react"
+        update-types: ["version-update:semver-minor"]
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
